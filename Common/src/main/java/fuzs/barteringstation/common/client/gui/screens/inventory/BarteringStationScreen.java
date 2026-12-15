@@ -8,10 +8,10 @@ import fuzs.barteringstation.common.world.inventory.BarteringStationMenu;
 import fuzs.barteringstation.common.world.level.block.entity.BarteringStationBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -59,16 +59,16 @@ public class BarteringStationScreen extends AbstractContainerScreen<BarteringSta
             }
 
             @Override
-            protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+            protected void extractContents(GuiGraphicsExtractor guiGraphics) {
                 this.active = BarteringStationScreen.this.menu.getNearbyPiglins() > 0;
-                super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+                super.extractContents(guiGraphics);
             }
         }).setTooltip(Tooltip.create(EntityTypes.PIGLIN.getDescription()));
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (BarteringStation.CONFIG.get(ClientConfig.class).cooldownRenderType.overlay()) {
             this.extractCooldownOverlays(guiGraphics);
         }
@@ -83,7 +83,7 @@ public class BarteringStationScreen extends AbstractContainerScreen<BarteringSta
                 Slot slot = this.menu.slots.get(i);
                 if (slot.isActive() && slot.hasItem()) {
                     int startY = Mth.floor(16.0F * (1.0F - cooldownProgress));
-                    guiGraphics.fill(RenderPipelines.GUI,
+                    guiGraphics.fill(GuiPipeline.DEFAULT,
                             slot.x,
                             slot.y + startY,
                             slot.x + 16,
@@ -101,9 +101,9 @@ public class BarteringStationScreen extends AbstractContainerScreen<BarteringSta
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 BARTERING_STATION_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -120,7 +120,7 @@ public class BarteringStationScreen extends AbstractContainerScreen<BarteringSta
 
     private void extractCooldownArrows(GuiGraphicsExtractor guiGraphics) {
         int topArrowWidth = this.getTopArrowWidth();
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 RIGHT_ARROW_SPRITE,
                 ARROW_SIZE_X,
                 ARROW_SIZE_Y,
@@ -131,7 +131,7 @@ public class BarteringStationScreen extends AbstractContainerScreen<BarteringSta
                 topArrowWidth,
                 ARROW_SIZE_Y);
         int bottomArrowWidth = this.getBottomArrowWidth();
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 LEFT_ARROW_SPRITE,
                 ARROW_SIZE_X,
                 ARROW_SIZE_Y,

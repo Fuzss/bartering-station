@@ -3,9 +3,9 @@ package fuzs.barteringstation.common.client.gui.components;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,10 +18,10 @@ public class ItemStackDisplayButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        if (this.isHoveredOrFocused()) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-                    AbstractContainerScreen.SLOT_HIGHLIGHT_BACK_SPRITE,
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+        if (this.isHighlighted()) {
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
+                    SlotWidget.SLOT_HIGHLIGHT_BACK_SPRITE,
                     this.getX() - 4,
                     this.getY() - 4,
                     24,
@@ -33,9 +33,9 @@ public class ItemStackDisplayButton extends Button {
         int posX = this.getX() + 19 - 2 - font.width(this.getMessage());
         int posY = this.getY() + 6 + 3;
         guiGraphics.text(font, this.getMessage(), posX, posY, -1);
-        if (this.isHoveredOrFocused()) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-                    AbstractContainerScreen.SLOT_HIGHLIGHT_FRONT_SPRITE,
+        if (this.isHighlighted()) {
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
+                    SlotWidget.SLOT_HIGHLIGHT_FRONT_SPRITE,
                     this.getX() - 4,
                     this.getY() - 4,
                     24,

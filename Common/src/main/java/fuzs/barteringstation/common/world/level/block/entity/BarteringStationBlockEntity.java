@@ -7,7 +7,6 @@ import fuzs.barteringstation.common.world.inventory.BarteringStationMenu;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import fuzs.puzzleslib.common.api.util.v1.EntityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +30,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -115,7 +115,7 @@ public class BarteringStationBlockEntity extends BaseContainerBlockEntity implem
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.getContainerItems();
     }
 
@@ -239,7 +239,6 @@ public class BarteringStationBlockEntity extends BaseContainerBlockEntity implem
         return true;
     }
 
-    @Override
     public NonNullList<ItemStack> getContainerItems() {
         return this.items;
     }

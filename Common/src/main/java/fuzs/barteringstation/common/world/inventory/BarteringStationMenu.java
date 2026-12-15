@@ -47,7 +47,7 @@ public class BarteringStationMenu extends AbstractContainerMenu {
 
     private void addContainerSlots(Container container) {
         for (int i = 0; i < BarteringStationBlockEntity.CURRENCY_SLOTS; i++) {
-            this.addSlot(new Slot(container, i, 11 + (i % 2) * 18, 17 + (i / 2) * 18) {
+            this.addSlot(new Slot(container, i, 11 + (i % 2) * 18, 17 + (i / 2) * 18, Slot.Section.INPUT) {
                 @Override
                 public boolean mayPlace(ItemStack itemStack) {
                     return EntityHelper.isPiglinCurrency(itemStack);
@@ -64,7 +64,8 @@ public class BarteringStationMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(container,
                     i,
                     77 + ((i - BarteringStationBlockEntity.CURRENCY_SLOTS) % 5) * 18,
-                    17 + ((i - BarteringStationBlockEntity.CURRENCY_SLOTS) / 5) * 18) {
+                    17 + ((i - BarteringStationBlockEntity.CURRENCY_SLOTS) / 5) * 18,
+                    Slot.Section.RESULT) {
 
                 @Override
                 public boolean mayPlace(ItemStack itemStack) {
