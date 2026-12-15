@@ -1,0 +1,19 @@
+{
+  "barteringstation.configuration.barter_delay": "Barter Delay",
+  "barteringstation.configuration.barter_delay.button": "Edit",
+  "barteringstation.configuration.barter_delay.tooltip": "§eDelay in ticks after a bartering station tries to give gold ingots to piglins again. The piglin inspecting the gold ingot always takes half that time, the other half is a cool-down.§r\n§6Bartering manually in vanilla always takes 120 ticks, this option doesn't change that.§r\n§eDefault Value: 300§r\n§6Value Range: > 20§r",
+  "barteringstation.configuration.cooldown_render_type": "Cooldown Render Type",
+  "barteringstation.configuration.cooldown_render_type.button": "Edit",
+  "barteringstation.configuration.cooldown_render_type.tooltip": "§eWay of showing current cooldown of a bartering station.§r\n§6Default Value: ARROWS§r\n§eAllowed Values: NONE, OVERLAY, ARROWS, BOTH§r",
+  "barteringstation.configuration.horizontal_range": "Horizontal Range",
+  "barteringstation.configuration.horizontal_range.button": "Edit",
+  "barteringstation.configuration.horizontal_range.tooltip": "§eRange on xz plane bartering station should search for available piglins.§r\n§6Default Value: 12§r\n§eValue Range: 1 ~ 96§r",
+  "barteringstation.configuration.section.barteringstation.client.toml": "%s Client Settings",
+  "barteringstation.configuration.section.barteringstation.client.toml.title": "%s Client Configuration",
+  "barteringstation.configuration.section.barteringstation.server.toml": "%s Server Settings",
+  "barteringstation.configuration.section.barteringstation.server.toml.title": "%s Server Configuration",
+  "barteringstation.configuration.title": "%s Configuration",
+  "barteringstation.configuration.vertical_range": "Vertical Range",
+  "barteringstation.configuration.vertical_range.button": "Edit",
+  "barteringstation.configuration.vertical_range.tooltip": "§eRange on y axis bartering station should search for available piglins.§r\n§6Default Value: 4§r\n§eValue Range: 1 ~ 96§r"
+}
