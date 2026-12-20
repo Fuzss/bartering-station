@@ -1,4 +1,4 @@
-// 26.4	2026-12-15T13:40:31.910316	barteringstation-global/Registries for Reloadable (barteringstation[1]): [barteringstation]
+// 26.4.1	2026-12-21T00:13:37.904083	barteringstation-global/Registries for Reloadable (barteringstation[1]): [barteringstation]
 c36dbd732bdf77ab258a7f7e26725a074fb60d5f data/barteringstation/advancement/recipes/decorations/bartering_station.json
 8cbc067f659a50a3de65dee6139d46b6bc52f193 data/barteringstation/loot_table/blocks/bartering_station.json
 84dcad1f9289dd8718190462c27332b31f36ea98 data/barteringstation/recipe/bartering_station.json
